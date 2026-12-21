@@ -21,8 +21,6 @@ export const SEO_CONFIG = {
     currentYear: new Date().getFullYear().toString() as YearString,
     /** Regex to match year patterns in content strings */
     yearPattern: /\b(202\d|20\d{2})\b/g,
-    /** Default title suffix appended to page titles */
-    defaultTitleSuffix: ` ${new Date().getFullYear()} | BudgetScout.de`,
     /** Base URL of the website (used for canonical URLs) */
     baseUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://budgetscout.de",
     /** Default locale */
@@ -76,14 +74,17 @@ export function resolveYearString(text: string): string {
 // ─── Title & Description Builders ──────────────────────────────────────────
 
 /**
- * Build a page title with year resolution and default suffix.
+ * Build a page title with year resolution.
+ * The brand ("| BudgetScout.de") is appended once by the title template in
+ * layout.tsx; the year is only added when the title does not contain one yet.
  */
 export function buildTitle(
     title: string,
     options?: { suffix?: string; resolveYear?: boolean }
 ): string {
     const resolved = options?.resolveYear !== false ? resolveYearString(title) : title
-    const suffix = options?.suffix ?? SEO_CONFIG.defaultTitleSuffix
+    const hasYear = /\b20\d{2}\b/.test(resolved)
+    const suffix = options?.suffix ?? (hasYear ? "" : ` ${SEO_CONFIG.currentYear}`)
     return `${resolved}${suffix}`
 }
 

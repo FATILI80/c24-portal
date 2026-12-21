@@ -7,7 +7,6 @@ import DealTicker from "@/components/conversion/DealTicker"
 import ShareButtons from "@/components/conversion/ShareButtons"
 import { trackProductView } from "@/components/conversion/RecentlyViewed"
 import RecentlyViewed from "@/components/conversion/RecentlyViewed"
-import Testimonials from "@/components/home/Testimonials"
 import NewsletterSignup from "@/components/conversion/NewsletterSignup"
 import StickyCta from "@/components/conversion/StickyCta"
 import ExitIntentPopup from "@/components/conversion/ExitIntentPopup"
@@ -604,14 +603,6 @@ export default function HomeClient() {
 
             {/* ── Holzquerbalken ────────────────────────────────────────────── */}
             <HolzBalken />
-
-            {/* ══════════════════════════════════════════════════════════════════
-            TESTIMONIALS
-            ══════════════════════════════════════════════════════════════════ */}
-            <Testimonials />
-
-            {/* ── Holzquerbalken (dark) ────────────────────────────────────── */}
-            <HolzBalken dark />
 
             {/* ══════════════════════════════════════════════════════════════════
             NEWSLETTER SIGNUP

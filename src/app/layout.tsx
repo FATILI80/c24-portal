@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google"
-import Script from "next/script"
+import ConsentManager from "@/components/consent/ConsentManager"
 import "./globals.css"
 import { SEO_CONFIG, generateOrganizationSchema } from "@/lib/seo"
 import { initCategories } from "@/lib/categories-index"
@@ -117,39 +117,9 @@ export default function RootLayout({
             __html: JSON.stringify(generateOrganizationSchema()),
           }}
         />
-        {/* GA4 – Google Analytics 4 */}
-        <Script
-          strategy="afterInteractive"
-          src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID || "G-XXXXXXXXXX"}`}
-        />
-        <Script
-          id="google-analytics"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', '${process.env.NEXT_PUBLIC_GA_ID || "G-XXXXXXXXXX"}');
-            `,
-          }}
-        />
-        {/* Microsoft Clarity */}
-        <Script
-          id="microsoft-clarity"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function(c,l,a,r,i,t,y){
-                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-              })(window, document, "clarity", "script", "${process.env.NEXT_PUBLIC_CLARITY_ID || "00000000000"}");
-            `,
-          }}
-        />
       </head>
       <body className="min-h-full flex flex-col bg-surface text-text-primary">
+        <ConsentManager />
         {/* Skip to main content link for accessibility */}
         <a
           href="#main-content"

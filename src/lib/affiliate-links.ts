@@ -17,7 +17,7 @@ import type {
 
 export const DEFAULT_AFFILIATE_CONFIG: AffiliateLinkConfig = {
     partnerId:
-        process.env.NEXT_PUBLIC_CHECK24_PARTNER_ID || "YOUR_PARTNER_ID",
+        process.env.NEXT_PUBLIC_CHECK24_PARTNER_ID || "126378",
     defaultSubid: "c24-portal",
     baseDomain: "www.check24.de",
     enabled: process.env.NODE_ENV === "production",
@@ -431,7 +431,7 @@ export function getDeepLinkConfig(categorySlug: Slug): DeepLinkConfig | null {
 
 /** Amazon-Partner-Tag (Tracking-ID des PartnerNet-Kontos) */
 export const AMAZON_AFFILIATE_TAG =
-    process.env.NEXT_PUBLIC_AMAZON_TAG || "bb8ozi04-21"
+    process.env.NEXT_PUBLIC_AMAZON_TAG || "bb8ozi-21"
 
 /** Deutscher Amazon-Store */
 export const AMAZON_BASE_DOMAIN = "www.amazon.de"
@@ -453,7 +453,7 @@ export function isValidAsin(asin: string): boolean {
  *
  * @example
  * generateAmazonLink("B0DLJYZFR6")
- * // => "https://www.amazon.de/dp/B0DLJYZFR6/?tag=bb8ozi04-21"
+ * // => "https://www.amazon.de/dp/B0DLJYZFR6/?tag=bb8ozi-21"
  */
 export function generateAmazonLink(asin: string, subid?: string): string {
     const normalized = (asin || "").trim().toUpperCase()

@@ -1,4 +1,5 @@
 import Link from "next/link"
+import ConsentSettingsLink from "@/components/consent/ConsentSettingsLink"
 import {
     AFFILIATE_DISCLOSURE_TEXT,
     AMAZON_DISCLOSURE_SHORT,
@@ -190,6 +191,7 @@ export default function Footer() {
                                     {link.label}
                                 </Link>
                             ))}
+                            <ConsentSettingsLink className={LEGAL_LINK_CLASS} />
                         </nav>
                         <p className="text-xs text-zinc-700">
                             Mit ❤️ in Deutschland gemacht
